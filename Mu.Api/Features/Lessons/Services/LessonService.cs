@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
+using Mu.Api.Features.Lessons.Model;
+using Mu.Api.Features.Lessons.Services;
+using Mu.Api.Features.Students.Models;
 using Mu.Api.Infrastructure.Exceptions;
-using Mu.Api.Lessons.Model;
 using Mu.Entities;
 
 namespace Mu.Api.Lessons.Services;
@@ -21,11 +23,16 @@ public class LessonService : ILessonService
 
     public async Task<LessonDto> CreateLessonAsync(CreateLessonRequest request)
     {
-        var studentExists = await _studentContext.Students.AnyAsync(s => s.Id == request.StudentId);
+        var student = await _studentContext.Students.Where(s => s.Id == request.StudentId).FirstOrDefaultAsync();
 
-        if (studentExists is false)
+        if (student is null)
         {
             throw new NotFoundException($"Student with Id {request.StudentId} not found");
+        }
+
+        if (student.DeactivatedAt.HasValue)
+        {
+            throw new BusinessRuleException($"Student with Id {request.StudentId} is deactivated");
         }
 
         var lesson = new Lesson
@@ -68,7 +75,14 @@ public class LessonService : ILessonService
         {
             Id = l.Id,
             StudentId = l.StudentId,
-            DateOfLesson = l.DateOfLesson
+            DateOfLesson = l.DateOfLesson,
+            Student = new StudentDto
+            {
+                Id = l.Student.Id,
+                Fullname = l.Student.Fullname,
+                SubjectLevel = l.Student.SubjectLevel,
+                IsActive = !l.Student.DeactivatedAt.HasValue
+            }
         }).ToListAsync();
 
         return lessons;
@@ -83,11 +97,17 @@ public class LessonService : ILessonService
             throw new NotFoundException($"Lesson with Id {lessonId} not found");
         }
 
-        var studentExists = await _studentContext.Students.AnyAsync(s => s.Id == request.StudentId);
+        var student = await _studentContext.Students.Where(s => s.Id == request.StudentId).FirstOrDefaultAsync();
 
-        if (studentExists is false)
+
+        if (student is null)
         {
             throw new NotFoundException($"Student with Id {request.StudentId} not found");
+        }
+
+        if (student.DeactivatedAt.HasValue)
+        {
+            throw new BusinessRuleException($"Student with Id {request.StudentId} is deactivated");
         }
 
         entity.StudentId = request.StudentId!.Value;
