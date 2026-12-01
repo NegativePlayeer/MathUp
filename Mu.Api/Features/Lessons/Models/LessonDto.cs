@@ -1,8 +1,11 @@
+using Mu.Api.Features.Students.Models;
+
 namespace Mu.Api.Features.Lessons.Model;
 
 public record LessonDto
 {
-  public Guid Id { get; set; }
-  public Guid StudentId { get; set; }
-  public DateTime DateOfLesson { get; set; }
+  public Guid Id { get; init; }
+  public Guid StudentId { get; init; }
+  public StudentDto? Student { get; init; }
+  public DateTime DateOfLesson { get; init; }
 }

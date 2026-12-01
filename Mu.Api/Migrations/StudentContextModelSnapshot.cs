@@ -42,6 +42,9 @@ namespace Mu.Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime?>("DeactivatedAt")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Fullname")
                         .IsRequired()
                         .HasColumnType("TEXT");

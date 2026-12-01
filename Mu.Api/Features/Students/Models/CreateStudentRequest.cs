@@ -11,4 +11,5 @@ public record CreateStudentRequest
   [Required]
   [EnumDataType(typeof(SubjectLevel))]
   public SubjectLevel? SubjectLevel { get; init; }
+  public bool IsActive { get; init; } = true;
 }

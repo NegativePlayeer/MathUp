@@ -1,6 +1,6 @@
 using Mu.Api.Features.Lessons.Model;
 
-namespace Mu.Api.Lessons.Services;
+namespace Mu.Api.Features.Lessons.Services;
 
 public interface ILessonService
 {

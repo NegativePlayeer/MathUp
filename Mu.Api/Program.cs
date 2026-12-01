@@ -1,5 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Mu.Api;
+using Mu.Api.Features.Lessons.Services;
+using Mu.Api.Features.Students;
+using Mu.Api.Features.Students.Services;
 using Mu.Api.Infrastructure;
 using Mu.Api.Lessons;
 using Mu.Api.Lessons.Services;
@@ -15,6 +18,7 @@ builder.Services.AddValidation();
 builder.Services.AddOpenApi();
 
 builder.Services.AddScoped<ILessonService, LessonService>();
+builder.Services.AddScoped<IStudentService, StudentService>();
 
 var app = builder.Build();
 
@@ -22,10 +26,11 @@ app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
-  app.MapOpenApi();
-  app.UseSwaggerUI(o =>
-      o.SwaggerEndpoint("/openapi/v1.json", "MathUp API"));
+    app.MapOpenApi();
+    app.UseSwaggerUI(o =>
+        o.SwaggerEndpoint("/openapi/v1.json", "MathUp API"));
 }
 
 app.MapLessonEndpoints();
+app.MapStudentEndpoints();
 app.Run();

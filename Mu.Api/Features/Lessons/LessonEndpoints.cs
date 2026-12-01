@@ -1,5 +1,5 @@
 using Mu.Api.Features.Lessons.Model;
-using Mu.Api.Lessons.Services;
+using Mu.Api.Features.Lessons.Services;
 
 namespace Mu.Api.Lessons;
 
@@ -9,7 +9,7 @@ public static class LessonEndpoints
     const string BaseRoute = "/api/lessons";
     public static void MapLessonEndpoints(this IEndpointRouteBuilder app)
     {
-        var group = app.MapGroup(BaseRoute);
+        var group = app.MapGroup(BaseRoute).WithTags("Lessons");
 
         group.MapPost("/", async (
             CreateLessonRequest request,
@@ -19,7 +19,9 @@ public static class LessonEndpoints
             var lesson = await service.CreateLessonAsync(request);
 
             return TypedResults.Created($"{BaseRoute}/{lesson.Id}", lesson);
-        });
+        })
+        .WithSummary("Create a lesson")
+        .WithDescription("Returns 422 if the student is deactivated.");
 
         group.MapGet("/{lessonId:guid}", async (
             Guid lessonId,
@@ -29,7 +31,8 @@ public static class LessonEndpoints
             var lesson = await service.GetLessonAsync(lessonId);
 
             return TypedResults.Ok(lesson);
-        });
+        })
+        .WithSummary("Get a lesson by id");
 
         group.MapGet("/", async (
             ILessonService service
@@ -38,7 +41,8 @@ public static class LessonEndpoints
             var lessons = await service.GetLessonsListAsync();
 
             return TypedResults.Ok(lessons);
-        });
+        })
+        .WithSummary("List all lessons with student info");
 
         group.MapPut("/{lessonId:guid}", async (
             Guid lessonId,
@@ -49,7 +53,9 @@ public static class LessonEndpoints
             await service.EditLessonAsync(lessonId, request);
 
             return TypedResults.NoContent();
-        });
+        })
+        .WithSummary("Update a lesson")
+        .WithDescription("Returns 422 if the student is deactivated.");
 
         group.MapDelete("/{lessonId:guid}", async (
             Guid lessonId,
@@ -59,6 +65,7 @@ public static class LessonEndpoints
             await service.DeleteLessonAsync(lessonId);
 
             return TypedResults.NoContent();
-        });
+        })
+        .WithSummary("Delete a lesson");
     }
 }
