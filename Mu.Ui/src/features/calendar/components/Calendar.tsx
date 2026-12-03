@@ -1,13 +1,19 @@
-import DayLabel from './DayLabel';
-import HourLabel from './HourLabel';
+import DayHeader from './DayHeader';
+import HourRows from './HourRows';
 
-export default function Calendar() {
+interface Props {
+	days: Date[];
+}
+
+export default function Calendar({
+	days,
+}: Props) {
 	return (
 		<div className="flex-1 min-h-0 overflow-auto border rounded-lg">
 			<div className="min-w-5xl grid grid-cols-[64px_repeat(7,minmax(0,1fr))] grid-rows-24">
 				<div className="border-b sticky top-0 z-10 bg-background" />
-				<DayLabel />
-				<HourLabel />
+				<DayHeader days={days} />
+				<HourRows days={days} />
 			</div>
 		</div>
 	);

@@ -1,12 +1,12 @@
 import {
 	inactiveStyle,
-	subjectLevel,
+	subjectLevelConfig,
 } from '@/features/common/constants/subjectLevel';
 
 export default function LevelLegend() {
 	return (
 		<div className="flex gap-4 ml-auto">
-			{Object.entries(subjectLevel).map(
+			{Object.entries(subjectLevelConfig).map(
 				([level, config]) => (
 					<div
 						className="flex gap-2 items-center"

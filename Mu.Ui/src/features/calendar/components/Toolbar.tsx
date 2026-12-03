@@ -6,8 +6,21 @@ import {
 	ChevronRight,
 } from 'lucide-react';
 import LevelLegend from './LevelLegend';
+import { format } from 'date-fns';
+import { pl } from 'date-fns/locale';
 
-export default function Toolbar() {
+interface Props {
+	days: Date[];
+}
+
+export default function Toolbar({
+	days,
+}: Props) {
+	const weekRange = (weekDays: Date[]) =>
+		`${format(weekDays.at(0)!, 'd MMMM', {
+			locale: pl,
+		})} - ${format(weekDays.at(6)!, 'd MMMM yyyy', { locale: pl })}`;
+
 	return (
 		<div className="flex gap-4 items-center">
 			<Logo />
@@ -24,7 +37,7 @@ export default function Toolbar() {
 				</Button>
 			</div>
 			<h2 className="text-2xl font-semibold">
-				30 listopada - 6 grudnia 2026r.
+				{weekRange(days)}
 			</h2>
 			<LevelLegend />
 		</div>

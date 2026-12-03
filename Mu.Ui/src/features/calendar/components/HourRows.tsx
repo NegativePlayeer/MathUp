@@ -1,7 +1,14 @@
 import { Fragment } from 'react/jsx-runtime';
-import { days } from '../constants/Days';
+import LessonBlock from './LessonBlock';
+import { getWeekDays } from '../utils/dates';
 
-export default function HourLabel() {
+interface Props {
+	days: Date[];
+}
+
+export default function HourRows({
+	days,
+}: Props) {
 	return (
 		<>
 			{Array.from(
@@ -17,10 +24,8 @@ export default function HourLabel() {
 					{days.map((day, i) => (
 						<div
 							className="h-16 border-l border-b"
-							key={day}
-						>
-							{i}
-						</div>
+							key={day.toISOString()}
+						></div>
 					))}
 				</Fragment>
 			))}

@@ -8,7 +8,7 @@ type LevelStyle = {
 	dotClassName: string;
 };
 
-export const subjectLevel: Record<
+export const subjectLevelConfig: Record<
 	SubjectLevel,
 	LevelStyle
 > = {
