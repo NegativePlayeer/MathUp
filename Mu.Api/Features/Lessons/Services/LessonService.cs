@@ -60,6 +60,7 @@ public class LessonService : ILessonService
 
     public async Task<LessonDto> GetLessonAsync(Guid lessonId)
     {
+
         var lesson = await _studentContext.Lessons.Where(l => l.Id == lessonId).Select(l => new LessonDto
         {
             Id = l.Id,
@@ -81,9 +82,16 @@ public class LessonService : ILessonService
         return lesson;
     }
 
-    public async Task<IReadOnlyList<LessonDto>> GetLessonsListAsync()
+    public async Task<IReadOnlyList<LessonDto>> GetLessonsListAsync(WeekInterval dates)
     {
-        var lessons = await _studentContext.Lessons.Select(l => new LessonDto
+        if (dates.from > dates.to)
+            throw new BadHttpRequestException($"Date from cannot be greater than date to");
+
+        var query = _studentContext.Lessons.AsQueryable();
+
+        query = query.Where(l => l.DateOfLesson >= dates!.from && l.DateOfLesson < dates!.to);
+
+        var lessons = await query.Select(l => new LessonDto
         {
             Id = l.Id,
             DateOfLesson = l.DateOfLesson,
@@ -140,4 +148,6 @@ public class LessonService : ILessonService
 
         _logger.LogInformation("Lesson with id {LessonId} was deleted", lessonId);
     }
+
+
 }

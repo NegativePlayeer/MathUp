@@ -8,3 +8,5 @@ public record LessonDto
   public required StudentDto Student { get; init; }
   public required DateTime DateOfLesson { get; init; }
 }
+
+public record WeekInterval(DateTime from, DateTime to);

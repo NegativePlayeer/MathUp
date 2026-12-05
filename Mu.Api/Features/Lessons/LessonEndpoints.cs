@@ -37,15 +37,16 @@ public static class LessonEndpoints
         .WithSummary("Get a lesson by id");
 
         group.MapGet("/", async (
-            ILessonService service
-        ) =>
+            ILessonService service,
+            [AsParameters] WeekInterval dates
+            ) =>
         {
-            var lessons = await service.GetLessonsListAsync();
+            var lessons = await service.GetLessonsListAsync(dates);
 
             return TypedResults.Ok(lessons);
         })
         .WithName("GetLessons")
-        .WithSummary("List all lessons with student info");
+        .WithSummary("List all lessons (filtered by dates) with student info");
 
         group.MapPut("/{lessonId:guid}", async (
             Guid lessonId,
