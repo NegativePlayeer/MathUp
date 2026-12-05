@@ -1,7 +1,7 @@
 import type { LessonDto } from '@/api/generated/model';
 import DayHeader from './DayHeader';
 import HourRows from './HourRows';
-import { use, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 interface Props {
 	days: Date[];
