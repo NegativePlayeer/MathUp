@@ -1,11 +1,7 @@
 import { Fragment } from 'react/jsx-runtime';
 import LessonBlock from './LessonBlock';
 import type { LessonDto } from '@/api/generated/model';
-import {
-	format,
-	isSameHour,
-	setHours,
-} from 'date-fns';
+import { isSameHour, setHours } from 'date-fns';
 
 interface Props {
 	days: Date[];
@@ -43,7 +39,7 @@ export default function HourRows({
 
 						return (
 							<div
-								className="h-16 border-l border-b"
+								className="h-16 border-l border-b relative"
 								key={day.toISOString()}
 							>
 								{lesson && (
@@ -51,12 +47,11 @@ export default function HourRows({
 										fullname={
 											lesson?.student?.fullname
 										}
-										hour={format(
+										hour={
 											new Date(
 												lesson.dateOfLesson,
-											),
-											'HH:mm',
-										)}
+											)
+										}
 										isActive={
 											lesson?.student?.isActive
 										}
