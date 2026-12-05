@@ -1,4 +1,9 @@
-import { addDays, startOfWeek } from 'date-fns';
+import {
+	addDays,
+	getHours,
+	getMinutes,
+	startOfWeek,
+} from 'date-fns';
 
 export const getWeekDays = (day: Date) => {
 	const startDay = startOfWeek(day, {
@@ -11,4 +16,13 @@ export const getWeekDays = (day: Date) => {
 	}
 
 	return week;
+};
+
+export const getTimeOfDay = (
+	lessonTime: Date,
+) => {
+	const lessonMinutes = getMinutes(lessonTime);
+	const lessonHour = getHours(lessonTime);
+
+	return { lessonHour, lessonMinutes };
 };

@@ -3,7 +3,6 @@ import {
 	inactiveStyle,
 	subjectLevelConfig,
 } from '@/features/common/constants/subjectLevel';
-import { getWeekDays } from '../utils/dates';
 
 interface Props {
 	hour: string;
@@ -20,6 +19,7 @@ export default function LessonBlock({
 }: Props) {
 	const subject =
 		subjectLevelConfig[subjectLevel];
+
 	return (
 		<div
 			className={`${isActive ? subject.blockClassName : inactiveStyle.blockClassName} rounded-md border-l-4 pl-2 cursor-pointer mx-1 my-0.5 py-1 overflow-hidden`}

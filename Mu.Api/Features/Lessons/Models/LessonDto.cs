@@ -5,7 +5,6 @@ namespace Mu.Api.Features.Lessons.Model;
 public record LessonDto
 {
   public required Guid Id { get; init; }
-  public required Guid StudentId { get; init; }
-  public StudentDto? Student { get; init; }
+  public required StudentDto Student { get; init; }
   public required DateTime DateOfLesson { get; init; }
 }
