@@ -47,8 +47,14 @@ public class LessonService : ILessonService
         return new LessonDto
         {
             Id = lesson.Id,
-            StudentId = lesson.StudentId,
-            DateOfLesson = lesson.DateOfLesson
+            DateOfLesson = lesson.DateOfLesson,
+            Student = new StudentDto
+            {
+                Id = student.Id,
+                Fullname = student.Fullname,
+                SubjectLevel = student.SubjectLevel,
+                IsActive = !student.DeactivatedAt.HasValue
+            }
         };
     }
 
@@ -57,8 +63,14 @@ public class LessonService : ILessonService
         var lesson = await _studentContext.Lessons.Where(l => l.Id == lessonId).Select(l => new LessonDto
         {
             Id = l.Id,
-            StudentId = l.StudentId,
-            DateOfLesson = l.DateOfLesson
+            DateOfLesson = l.DateOfLesson,
+            Student = new StudentDto
+            {
+                Id = l.Student.Id,
+                Fullname = l.Student.Fullname,
+                SubjectLevel = l.Student.SubjectLevel,
+                IsActive = !l.Student.DeactivatedAt.HasValue
+            }
         }).FirstOrDefaultAsync();
 
         if (lesson is null)
@@ -74,7 +86,6 @@ public class LessonService : ILessonService
         var lessons = await _studentContext.Lessons.Select(l => new LessonDto
         {
             Id = l.Id,
-            StudentId = l.StudentId,
             DateOfLesson = l.DateOfLesson,
             Student = new StudentDto
             {

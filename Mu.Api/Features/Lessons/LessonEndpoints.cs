@@ -20,6 +20,7 @@ public static class LessonEndpoints
 
             return TypedResults.Created($"{BaseRoute}/{lesson.Id}", lesson);
         })
+        .WithName("CreateLesson")
         .WithSummary("Create a lesson")
         .WithDescription("Returns 422 if the student is deactivated.");
 
@@ -32,6 +33,7 @@ public static class LessonEndpoints
 
             return TypedResults.Ok(lesson);
         })
+        .WithName("GetLesson")
         .WithSummary("Get a lesson by id");
 
         group.MapGet("/", async (
@@ -42,6 +44,7 @@ public static class LessonEndpoints
 
             return TypedResults.Ok(lessons);
         })
+        .WithName("GetLessons")
         .WithSummary("List all lessons with student info");
 
         group.MapPut("/{lessonId:guid}", async (
@@ -54,6 +57,7 @@ public static class LessonEndpoints
 
             return TypedResults.NoContent();
         })
+        .WithName("UpdateLesson")
         .WithSummary("Update a lesson")
         .WithDescription("Returns 422 if the student is deactivated.");
 
@@ -66,6 +70,7 @@ public static class LessonEndpoints
 
             return TypedResults.NoContent();
         })
+        .WithName("DeleteLesson")
         .WithSummary("Delete a lesson");
     }
 }

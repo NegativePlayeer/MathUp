@@ -21,6 +21,7 @@ public static class StudentEndpoints
 
       return TypedResults.Created($"{BaseRoute}/{student.Id}", student);
     })
+    .WithName("CreateStudent")
     .WithSummary("Create a student");
 
     group.MapGet("/{studentId:guid}", async (
@@ -33,6 +34,7 @@ public static class StudentEndpoints
 
       return TypedResults.Ok(student);
     })
+    .WithName("GetStudent")
     .WithSummary("Get a student by id");
 
     group.MapGet("/", async (
@@ -44,6 +46,7 @@ public static class StudentEndpoints
 
       return TypedResults.Ok(studentsList);
     })
+    .WithName("GetStudents")
     .WithSummary("List all students (active and deactivated)");
 
     group.MapPut("/{studentId:guid}", async (
@@ -57,6 +60,7 @@ public static class StudentEndpoints
 
       return TypedResults.NoContent();
     })
+    .WithName("UpdateStudent")
     .WithSummary("Update a student's name and level");
 
     group.MapPost("/{studentId:guid}/deactivate", async (
@@ -69,6 +73,7 @@ public static class StudentEndpoints
 
       return TypedResults.NoContent();
     })
+    .WithName("DeactivateStudent")
     .WithSummary("Deactivate a student")
     .WithDescription("Deletes the student's future lessons and keeps past ones. Returns 422 if the student is already deactivated.");
   }
