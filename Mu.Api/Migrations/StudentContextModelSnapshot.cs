@@ -31,6 +31,8 @@ namespace Mu.Api.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("DateOfLesson");
+
                     b.HasIndex("StudentId");
 
                     b.ToTable("Lessons");
