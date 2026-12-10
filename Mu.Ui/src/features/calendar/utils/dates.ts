@@ -6,9 +6,7 @@ import {
 } from 'date-fns';
 
 export const getWeekDays = (day: Date) => {
-	const startDay = startOfWeek(day, {
-		weekStartsOn: 1,
-	});
+	const startDay = startOfWeek(day);
 	const week = [];
 
 	for (let i = 0; i < 7; i++) {

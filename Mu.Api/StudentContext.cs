@@ -25,5 +25,7 @@ public class StudentContext : DbContext
       .WithMany()
       .HasForeignKey(s => s.StudentId)
       .OnDelete(DeleteBehavior.Restrict);
+
+    modelBuilder.Entity<Lesson>().HasIndex(l => l.DateOfLesson);
   }
 }
