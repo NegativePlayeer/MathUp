@@ -52,6 +52,9 @@ export default function HourRows({
 												lesson.dateOfLesson,
 											)
 										}
+										durationMinutes={
+											lesson.durationMinutes
+										}
 										isActive={
 											lesson?.student?.isActive
 										}

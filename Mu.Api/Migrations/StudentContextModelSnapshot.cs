@@ -26,6 +26,9 @@ namespace Mu.Api.Migrations
                     b.Property<DateTime>("DateOfLesson")
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("DurationMinutes")
+                        .HasColumnType("INTEGER");
+
                     b.Property<Guid>("StudentId")
                         .HasColumnType("TEXT");
 

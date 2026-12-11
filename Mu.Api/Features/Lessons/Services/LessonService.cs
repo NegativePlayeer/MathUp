@@ -54,7 +54,8 @@ public class LessonService : ILessonService
                 Fullname = student.Fullname,
                 SubjectLevel = student.SubjectLevel,
                 IsActive = !student.DeactivatedAt.HasValue
-            }
+            },
+            DurationMinutes = lesson.DurationMinutes
         };
     }
 
@@ -71,7 +72,8 @@ public class LessonService : ILessonService
                 Fullname = l.Student.Fullname,
                 SubjectLevel = l.Student.SubjectLevel,
                 IsActive = !l.Student.DeactivatedAt.HasValue
-            }
+            },
+            DurationMinutes = l.DurationMinutes
         }).FirstOrDefaultAsync();
 
         if (lesson is null)
@@ -101,7 +103,8 @@ public class LessonService : ILessonService
                 Fullname = l.Student.Fullname,
                 SubjectLevel = l.Student.SubjectLevel,
                 IsActive = !l.Student.DeactivatedAt.HasValue
-            }
+            },
+            DurationMinutes = l.DurationMinutes
         }).ToListAsync();
 
         return lessons;

@@ -9,4 +9,5 @@ public class Lesson
   public required Guid StudentId { get; set; }
   public Student Student { get; set; } = null!;
   public DateTime DateOfLesson { get; set; }
+  public int DurationMinutes { get; set; }
 }

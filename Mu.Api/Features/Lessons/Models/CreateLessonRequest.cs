@@ -10,5 +10,8 @@ public record CreateLessonRequest
     [Required]
     [MuFutureDate]
     public DateTime? DateOfLesson { get; init; }
+    [Required]
+    [Range(30, 240)]
+    public int? DurationMinutes { get; init; }
 }
 

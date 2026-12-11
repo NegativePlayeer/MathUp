@@ -8,6 +8,7 @@ import { format } from 'date-fns';
 
 interface Props {
 	hour: Date;
+	durationMinutes: number;
 	fullname: string;
 	subjectLevel: SubjectLevel;
 	isActive: boolean;
@@ -15,6 +16,7 @@ interface Props {
 
 export default function LessonBlock({
 	hour,
+	durationMinutes,
 	fullname,
 	subjectLevel,
 	isActive,
@@ -26,9 +28,10 @@ export default function LessonBlock({
 
 	return (
 		<div
-			className={`${isActive ? subject.blockClassName : inactiveStyle.blockClassName} rounded-md border-l-4 px-2 cursor-pointer mx-1 my-0.5 py-1 overflow-hidden absolute`}
+			className={`${isActive ? subject.blockClassName : inactiveStyle.blockClassName} rounded-md border-l-4 px-2 cursor-pointer mx-1 py-1 overflow-hidden absolute z-100 inset-x-1.5`}
 			style={{
-				top: `${(lessonMinutes / 60) * 100}%`,
+				top: `${lessonMinutes / 15}rem`,
+				height: `${durationMinutes / 15}rem`,
 			}}
 		>
 			<p className="text-xs font-medium">
