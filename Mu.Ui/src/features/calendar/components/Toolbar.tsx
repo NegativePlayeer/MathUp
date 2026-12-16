@@ -11,10 +11,12 @@ import { pl } from 'date-fns/locale';
 
 interface Props {
 	days: Date[];
+	onAddLesson: () => void;
 }
 
 export default function Toolbar({
 	days,
+	onAddLesson,
 }: Props) {
 	const weekRange = (weekDays: Date[]) =>
 		`${format(weekDays.at(0)!, 'd MMMM', {
@@ -25,7 +27,10 @@ export default function Toolbar({
 		<div className="flex gap-4 items-center">
 			<Logo />
 			<Separator orientation="vertical" />
-			<div className="flex gap-2">
+			<div className="flex gap-2 items-center">
+				<Button onClick={onAddLesson}>
+					Zaplanuj zajęcia
+				</Button>
 				<Button variant="outline" size="sm">
 					Dziś
 				</Button>
